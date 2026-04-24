@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Galaxia Romántica</title>
+
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: radial-gradient(circle, #000010, #000000);
+    font-family: Arial, sans-serif;
+  }
+
+  canvas {
+    display: block;
+  }
+</style>
+</head>
+
+<body>
+<canvas id="canvas"></canvas>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+// 💖 Palabras románticas
+const words = [
+  "Alejandra",
+  "Pamela",
+  "Hermosa",
+  "Inigualable",
+  "Encantadora",
+  "Radiante",
+  "Única",
+  "Dulzura",
+  "Perfecta",
+  "Maravillosa",
+  "Especial",
+  "Brillante",
+  "Fascinante",
+  "Preciosa",
+  "Irresistible",
+  "Mágica",
+  "Deslumbrante",
+  "Eterna",
+  "Admirable",
+  "Sublime"
+];
+
+let angle = 0;
+
+// ✨ Estrellas
+let stars = [];
+for (let i = 0; i < 200; i++) {
+  stars.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    size: Math.random() * 2
+  });
+}
+
+function drawStars() {
+  ctx.fillStyle = "white";
+  stars.forEach(star => {
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+
+// 💫 Galaxia de palabras
+function drawGalaxy() {
+  const centerX = canvas.width / 2;
+  const centerY = canvas.height / 2;
+
+  words.forEach((word, i) => {
+    let radius = 80 + i * 15;
+    let speed = angle + i * 0.3;
+
+    let x = centerX + Math.cos(speed) * radius;
+    let y = centerY + Math.sin(speed) * radius;
+
+    ctx.fillStyle = "hsl(" + (i * 20) + ", 100%, 70%)";
+    ctx.font = "18px Arial";
+    ctx.fillText(word, x, y);
+  });
+
+  angle += 0.01;
+}
+
+// 💖 Mensaje central
+function drawCenterText() {
+  const centerX = canvas.width / 2;
+  const centerY = canvas.height / 2;
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 36px Arial";
+  ctx.textAlign = "center";
+  ctx.shadowColor = "pink";
+  ctx.shadowBlur = 20;
+
+  ctx.fillText("Para ti, Alejandra", centerX, centerY);
+
+  // reset sombra para no afectar otros elementos
+  ctx.shadowBlur = 0;
+}
+
+// 🔁 Animación
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawStars();
+  drawGalaxy();
+  drawCenterText();
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+// Ajuste responsive
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
